@@ -5,3 +5,6 @@
 
 /* Two stores, two sets of booking links */
 .brand-location{font-size:.8rem;color:var(--muted);margin:2px 0 9px}.italian-section{margin-top:24px}.italian-section .italian-brand{position:relative;overflow:hidden;padding:18px 16px 14px;text-align:center}.italian-brand img{margin:5px auto 15px}.italian-stripe{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#16853b 0 33.33%,#fff 33.33% 66.66%,#d8272f 66.66%)}.italian-intro{font-size:.86rem;color:var(--muted)}.italian-grid .tile-icon.pale{background:#e8f4eb;color:#216b37}.italian-grid .booking-link{background:#216b37;color:#fff;border-color:#216b37}.italian-grid .booking-link:hover{background:#184e29}.details-link{display:block;font-size:.75rem!important;text-align:center;margin-top:8px}.italian-section .provider-note a{color:#216b37}
+
+/* Behoud de originele logo-verhoudingen. */
+.brand .official-logo{height:auto;max-width:100%;object-fit:contain;aspect-ratio:auto;flex-shrink:1}
