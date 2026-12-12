@@ -27,41 +27,37 @@
   <main class="wrap">
     <p id="offline" class="notice" role="status" hidden>U bent offline. Voor het plannen van een afspraak is internet nodig.</p>
     <section id="home" aria-labelledby="home-title">
-      <div class="hero">
-        <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 320 210" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="70" cy="142" r="58"/><circle cx="250" cy="142" r="58"/><path d="M70 142l55-82 54 82H70l36-54h110l34 54-45-110h24M125 60l-10-20m-16 0h35m45 102 37-54"/><circle cx="179" cy="142" r="10"/><path d="M179 142l16 16h13"/></svg></div>
-        <div class="hero-copy"><span class="eyebrow"><span class="flag"></span> UW FIETSSPECIALIST · BERGSCHENHOEK</span>
-        <h1 id="home-title">Uw fiets.<br>Uw afspraak.</h1>
-        <p>Plan uw reparatie, ontdek uw nieuwe fiets of reserveer persoonlijk advies.</p></div>
+      <div class="hero compact-hero">
+        <span class="eyebrow"><span class="flag"></span> UW FIETSSPECIALIST · BERGSCHENHOEK</span>
+        <h1 id="home-title" tabindex="-1">Uw fiets. Uw afspraak.</h1>
+        <p>Wat kunnen wij voor u doen?</p>
       </div>
-      <div class="section-heading"><h2>Martin van der Wel Tweewielers</h2><p class="brand-location">Dorpsstraat 73–75 · Bergschenhoek</p></div>
-      <div class="booking panel">
-        <div class="booking-head"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg></span><div><h2>Werkplaats &amp; service</h2><p>Reparatie of onderhoud</p></div></div>
-        <a class="primary" href="#planner" id="start-planner">Plan uw reparatie <span aria-hidden="true">→</span></a>
-        <a class="subtle center" href="https://www.plan-it-online.nl/planitonline/frontend/index.php?ID=1916" target="_blank" rel="noopener">Open de planner rechtstreeks <span aria-hidden="true">↗</span></a>
-        <div class="fine"><span class="dot"></span> Via onze bestaande online werkplaatsplanner</div>
+      <nav class="action-list" aria-label="Afspraak maken">
+        <a class="action-tile main-action" href="#planner"><span class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a5 5 0 0 0-7 6L2.8 16.2a2.8 2.8 0 1 0 4 4L11 16a5 5 0 0 0 6-7l-3 3-3-3Z"/></svg></span><span class="action-text"><strong>Reparatie &amp; onderhoud</strong><small>Plan uw werkplaatsafspraak</small></span><span class="action-arrow" aria-hidden="true">›</span></a>
+        <a class="action-tile" href="#proefrit"><span class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="m5 17 5-9 5 9H5m5-9-1-3H6m4 3h7l2 9-3-12h3"/></svg></span><span class="action-text"><strong>Proefrit reserveren</strong><small>Kies uw winkel</small></span><span class="action-arrow" aria-hidden="true">›</span></a>
+        <a class="action-tile" href="#private-shopping"><span class="action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z M8 8V6a4 4 0 0 1 8 0v2"/><path d="m10 14 2 2 4-4"/></svg></span><span class="action-text"><strong>Private Shopping</strong><small>Kies uw winkel</small></span><span class="action-arrow" aria-hidden="true">›</span></a>
+      </nav>
+      <div class="partner-mini"><a href="https://www.italiancycle-experience.nl/" target="_blank" rel="noopener" aria-label="Bezoek Italian Cycle Experience"><img src="assets/italian-cycle-logo.png" alt="Italian Cycle Experience – Punto Rosso – Wilier Triestina"></a></div>
+      <div class="quick-links"><a href="tel:+31105214183">Bel ons</a><a href="https://wa.me/31105224684" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.vanderweltweewielers.nl/service/werkplaats/" target="_blank" rel="noopener">Werkplaatsinfo</a></div>
+      <noscript><p>Open rechtstreeks de <a href="https://www.plan-it-online.nl/planitonline/frontend/index.php?ID=1916">werkplaatsplanner</a> of kies <a href="https://bookings.cloud.microsoft/book/ProefritreserverenMartinvanderWelTweewielers@vanderweltweewielers.nl/?ismsaljsauthenabled=">proefrit Van der Wel</a>, <a href="https://outlook.office.com/book/ProefritItalianCycleExperience%40vanderweltweewielers.nl/?ismsaljsauthenabled=">proefrit Italian Cycle Experience</a>, <a href="https://outlook.office365.com/book/PrivateShopping%40MartinvanderWelTweewiele663.onmicrosoft.com/">Private Shopping Van der Wel</a> of <a href="https://outlook.office365.com/owa/calendar/PriviteshoppingItalianCycleExperience%40vanderweltweewielers.nl/bookings/">Private Shopping Italian Cycle Experience</a>.</p></noscript>
+    </section>
+    <section class="choice-screen" id="proefrit" aria-labelledby="proefrit-title" hidden>
+      <a class="back" href="#home">← Terug naar start</a>
+      <div class="choice-intro"><h1 id="proefrit-title" tabindex="-1">Proefrit reserveren</h1><p>Bij welke winkel wilt u een afspraak maken?</p></div>
+      <div class="choice-list">
+        <a class="store-choice" href="https://bookings.cloud.microsoft/book/ProefritreserverenMartinvanderWelTweewielers@vanderweltweewielers.nl/?ismsaljsauthenabled=" target="_blank" rel="noopener"><img src="assets/vanderwel-logo.png" alt=""><span><strong>Martin van der Wel Tweewielers</strong><small>E-bike · Dorpsstraat 73–75</small></span><span class="action-arrow" aria-hidden="true">›</span></a>
+        <a class="store-choice store-italian" href="https://outlook.office.com/book/ProefritItalianCycleExperience%40vanderweltweewielers.nl/?ismsaljsauthenabled=" target="_blank" rel="noopener"><img src="assets/italian-cycle-logo.png" alt=""><span><strong>Italian Cycle Experience</strong><small>Wilier · Dorpsstraat 67</small></span><span class="action-arrow" aria-hidden="true">›</span></a>
       </div>
-      <div class="appointment-grid">
-        <article class="panel appointment"><div class="booking-head"><span class="tile-icon pale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="m5 17 5-9 5 9H5m5-9-1-3H6m4 3h7l2 9-3-12h3"/></svg></span><div><h2>Proefrit reserveren</h2><p>Ervaar uw nieuwe e-bike zelf.</p></div></div><a class="secondary booking-link" href="https://bookings.cloud.microsoft/book/ProefritreserverenMartinvanderWelTweewielers@vanderweltweewielers.nl/?ismsaljsauthenabled=" target="_blank" rel="noopener">Plan uw proefrit <span aria-hidden="true">↗</span></a></article>
-        <article class="panel appointment"><div class="booking-head"><span class="tile-icon pale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z M8 8V6a4 4 0 0 1 8 0v2"/><path d="m10 14 2 2 4-4"/></svg></span><div><h2>Private shopping</h2><p>Alle tijd voor persoonlijk advies.</p></div></div><a class="secondary booking-link" href="https://outlook.office365.com/book/PrivateShopping%40MartinvanderWelTweewiele663.onmicrosoft.com/" target="_blank" rel="noopener">Reserveer private shopping <span aria-hidden="true">↗</span></a></article>
+      <p class="choice-note">U gaat rechtstreeks naar de officiële reserveringsagenda van de gekozen winkel.</p>
+    </section>
+    <section class="choice-screen" id="private-shopping" aria-labelledby="private-shopping-title" hidden>
+      <a class="back" href="#home">← Terug naar start</a>
+      <div class="choice-intro"><h1 id="private-shopping-title" tabindex="-1">Private Shopping</h1><p>Bij welke winkel wilt u een afspraak maken?</p></div>
+      <div class="choice-list">
+        <a class="store-choice" href="https://outlook.office365.com/book/PrivateShopping%40MartinvanderWelTweewiele663.onmicrosoft.com/" target="_blank" rel="noopener"><img src="assets/vanderwel-logo.png" alt=""><span><strong>Martin van der Wel Tweewielers</strong><small>Dorpsstraat 73–75 · Bergschenhoek</small></span><span class="action-arrow" aria-hidden="true">›</span></a>
+        <a class="store-choice store-italian" href="https://outlook.office365.com/owa/calendar/PriviteshoppingItalianCycleExperience%40vanderweltweewielers.nl/bookings/" target="_blank" rel="noopener"><img src="assets/italian-cycle-logo.png" alt=""><span><strong>Italian Cycle Experience</strong><small>Dorpsstraat 67 · Bergschenhoek</small></span><span class="action-arrow" aria-hidden="true">›</span></a>
       </div>
-      <p class="provider-note">Proefrit en private shopping bij Van der Wel openen onze bestaande Microsoft Bookings-pagina’s. Lukt het niet? <a href="tel:+31105214183">Bel ons</a> of <a href="https://www.vanderweltweewielers.nl/" target="_blank" rel="noopener">bezoek onze website</a>.</p>
-      <section class="italian-section" aria-labelledby="italian-title">
-        <div class="panel italian-brand"><div class="italian-stripe" aria-hidden="true"></div><img src="assets/italian-cycle-logo.png" alt="Italian Cycle Experience – Punto Rosso – Wilier Triestina"><h2 id="italian-title">Italian Cycle Experience</h2><p class="brand-location">Dorpsstraat 67 · Bergschenhoek</p><p class="italian-intro">Ontdek uw ideale Wilier met een proefrit of persoonlijk advies.</p></div>
-        <div class="appointment-grid italian-grid">
-          <article class="panel appointment"><div class="booking-head"><span class="tile-icon pale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="m5 17 5-9 5 9H5m5-9-1-3H6m4 3h7l2 9-3-12h3"/></svg></span><div><h2>Wilier-proefrit</h2><p>Test uw favoriete Wilier.</p></div></div><a class="secondary booking-link" href="https://outlook.office.com/book/ProefritItalianCycleExperience%40vanderweltweewielers.nl/?ismsaljsauthenabled=" target="_blank" rel="noopener">Reserveer uw Wilier-proefrit <span aria-hidden="true">↗</span></a><a class="subtle details-link" href="https://www.italiancycle-experience.nl/test-center/testrit/" target="_blank" rel="noopener">Testmogelijkheden en voorwaarden ↗</a></article>
-          <article class="panel appointment"><div class="booking-head"><span class="tile-icon pale"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Z M8 8V6a4 4 0 0 1 8 0v2"/><path d="m10 14 2 2 4-4"/></svg></span><div><h2>Private shopping</h2><p>Persoonlijk advies over uw droomfiets.</p></div></div><a class="secondary booking-link" href="https://outlook.office365.com/owa/calendar/PriviteshoppingItalianCycleExperience%40vanderweltweewielers.nl/bookings/" target="_blank" rel="noopener">Reserveer private shopping <span aria-hidden="true">↗</span></a><a class="subtle details-link" href="https://www.italiancycle-experience.nl/" target="_blank" rel="noopener">Meer over Italian Cycle Experience ↗</a></article>
-        </div>
-        <p class="provider-note">Deze afspraken openen de eigen reserveringspagina’s van Italian Cycle Experience. Vragen? <a href="tel:+31105224684">Bel 010-5224684</a>.</p>
-      </section>
-      <div class="section-heading"><h2>Waar kunnen we u mee helpen?</h2></div>
-      <div class="services panel">
-        <div class="service"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="17" r="4"/><circle cx="19" cy="17" r="4"/><path d="m5 17 5-9 5 9H5m5-9-1-3H6m4 3h7l2 9-3-12h3"/></svg></span><div><h3>Fietsreparatie</h3><p>Van stadsfiets tot racefiets</p></div></div>
-        <div class="service"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-8l1-8Z"/></svg></span><div><h3>E-bike service</h3><p>Onderhoud en technische storingen</p></div></div>
-        <div class="service"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6a5 5 0 0 0-7 6L2.8 16.2a2.8 2.8 0 1 0 4 4L11 16a5 5 0 0 0 6-7l-3 3-3-3 3-3Z"/></svg></span><div><h3>Onderhoudsbeurt</h3><p>Veilig en zorgeloos blijven fietsen</p></div></div>
-        <a class="subtle service-link" href="https://www.vanderweltweewielers.nl/service/werkplaats/" target="_blank" rel="noopener">Bekijk alle werkplaatsinformatie ↗</a>
-      </div>
-      <div class="install-card panel" id="install-card"><div><h2>Altijd bij de hand</h2><p>Zet alle afspraken op uw beginscherm.</p></div><button class="secondary" id="install-card-btn" type="button">App installeren <span aria-hidden="true">+</span></button></div>
-      <div class="contact panel"><h2>Vragen? We helpen u graag.</h2><p>Dorpsstraat 73–75, Bergschenhoek</p><div class="contact-actions"><a href="tel:+31105214183">Bellen</a><a href="https://wa.me/31105224684" target="_blank" rel="noopener">WhatsApp</a></div></div>
+      <p class="choice-note">U gaat rechtstreeks naar de officiële reserveringsagenda van de gekozen winkel.</p>
     </section>
     <section id="planner" aria-labelledby="planner-title" hidden>
       <a class="back" href="#home">← Terug naar start</a>
