@@ -5,13 +5,16 @@ const planner = document.getElementById('planner');
 const frameShell = document.getElementById('frame-shell');
 const dialog = document.getElementById('install-dialog');
 const installTop = document.getElementById('install-top');
-const installCard = document.getElementById('install-card');
+const choicePages = ['proefrit', 'private-shopping'].map(id => document.getElementById(id));
 let installEvent = null;
 let lastPage = null;
 function route() {
-  const isPlanner = location.hash === '#planner';
-  home.hidden = isPlanner;
+  const page = location.hash.slice(1);
+  const isPlanner = page === 'planner';
+  const isChoice = choicePages.some(section => section && section.id === page);
+  home.hidden = isPlanner || isChoice;
   planner.hidden = !isPlanner;
+  choicePages.forEach(section => { if(section) section.hidden = section.id !== page; });
   if (isPlanner && !frameShell.firstChild) {
     const frame = document.createElement('iframe');
     frame.title = 'Plan-IT Online – werkplaatsafspraak';
@@ -19,10 +22,11 @@ function route() {
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frameShell.appendChild(frame);
   }
-  if (lastPage !== isPlanner) {
+  const active = isPlanner ? 'planner' : isChoice ? page : 'home';
+  if (lastPage !== active) {
     window.scrollTo(0,0);
-    if (isPlanner && lastPage !== null) document.getElementById('planner-title').focus({preventScroll:true});
-    lastPage = isPlanner;
+    if (lastPage !== null) document.getElementById(active + '-title')?.focus({preventScroll:true});
+    lastPage = active;
   }
 }
 window.addEventListener('hashchange', route);
@@ -35,12 +39,11 @@ const standalone = window.matchMedia('(display-mode: standalone)');
 function updateInstalled() {
   const installed = standalone.matches || navigator.standalone === true;
   installTop.hidden = installed;
-  installCard.hidden = installed;
 }
 standalone.addEventListener?.('change', updateInstalled);
 updateInstalled();
 window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installEvent = event; });
-window.addEventListener('appinstalled', () => { installEvent = null; installTop.hidden = true; installCard.hidden = true; if(dialog.open) dialog.close(); });
+window.addEventListener('appinstalled', () => { installEvent = null; installTop.hidden = true; if(dialog.open) dialog.close(); });
 async function install() {
   if (installEvent) {
     const event = installEvent;
@@ -51,7 +54,6 @@ async function install() {
   else alert('Open de app in Safari of Chrome en kies in het browsermenu Toevoegen aan beginscherm.');
 }
 installTop.addEventListener('click', install);
-document.getElementById('install-card-btn').addEventListener('click', install);
 document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
 document.getElementById('done-dialog').addEventListener('click', () => dialog.close());
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
