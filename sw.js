@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='vdw-werkplaats-shell-v9';
+const CACHE='vdw-werkplaats-shell-v10';
 const SHELL=['./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png','./assets/vanderwel-logo.png','./assets/italian-cycle-logo.png'];
 const entry=new URL('./index.html',self.registration.scope).href;
 const shellUrls=new Set(SHELL.map(p=>new URL(p,self.registration.scope).href));
