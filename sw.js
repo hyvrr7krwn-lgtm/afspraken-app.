@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='vdw-werkplaats-shell-v16';
-const SHELL=['./index.html','./manifest.webmanifest','./analytics-draft.js','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png','./assets/vanderwel-logo.png','./assets/italian-cycle-logo.png'];
+const CACHE='vdw-werkplaats-shell-v17';
+const SHELL=['./index.html','./manifest.webmanifest','./analytics-v17.js','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png','./assets/vanderwel-logo.png','./assets/italian-cycle-logo.png'];
 const entry=new URL('./index.html',self.registration.scope).href;
 const shellUrls=new Set(SHELL.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async cache=>{
