@@ -1,11 +1,43 @@
-/* GA4 draft: NOT loaded by index.html. Do not enable until privacy review,
+/* GA4 draft: Loaded locally; Google disabled by release flag. Do not enable until privacy review,
    GA4 account settings and a browser/network test are completed.
    Consent Mode denied is not by itself a legal basis for data collection. */
 (() => {
   'use strict';
   const ENABLED = false;
   const ID = 'G-5W335LC7TM';
-  if (!ENABLED || location.hostname !== 'app.vanderweltweewielers.nl') return;
+  const KEY = 'vdw-stats-optout';
+  const disableKey = 'ga-disable-' + ID;
+  const choice = document.getElementById('stats-preference');
+  const status = document.getElementById('stats-status');
+  let optedOut = true;
+  let storageOK = false;
+  try {
+    optedOut = localStorage.getItem(KEY) === '1';
+    storageOK = true;
+  } catch { /* Fail closed if preferences cannot be read. */ }
+  const browserOptOut = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+  const permitted = () => ENABLED && storageOK && !optedOut && !browserOptOut() && location.hostname === 'app.vanderweltweewielers.nl';
+  function refreshPreference(){
+    if(choice) choice.checked = optedOut || browserOptOut();
+    if(choice) choice.disabled = !storageOK || browserOptOut();
+    if(status) status.textContent = !storageOK ? 'Statistieken uit: voorkeur kan niet worden opgeslagen.' : browserOptOut() ? 'Statistieken uit: privacyvoorkeur van uw browser.' : !ENABLED ? 'Statistieken zijn nog niet actief. U kunt uw voorkeur alvast vastleggen.' : optedOut ? 'Statistieken uitgeschakeld.' : 'Beperkte gebruiksstatistieken ingeschakeld.';
+  }
+  window[disableKey] = !permitted();
+  refreshPreference();
+  choice?.addEventListener('change', () => {
+    optedOut = choice.checked;
+    window[disableKey] = true;
+    try { localStorage.setItem(KEY, optedOut ? '1' : '0'); } catch { storageOK = false; optedOut = true; }
+    refreshPreference();
+    if(ENABLED) location.reload();
+  });
+  window.addEventListener('storage', e => {
+    if(e.key !== KEY && e.key !== null) return;
+    window[disableKey] = true;
+    if(ENABLED) location.reload();
+    else { try { optedOut = localStorage.getItem(KEY) === '1'; } catch { storageOK = false; optedOut = true; } refreshPreference(); }
+  });
+  if (!permitted()) return;
   window.dataLayer = window.dataLayer || [];
   function gtag(){ window.dataLayer.push(arguments); }
   gtag('consent','default',{
@@ -25,7 +57,7 @@
   tag.async=true;
   tag.src='https://www.googletagmanager.com/gtag/js?id='+ID;
   document.head.appendChild(tag);
-  const event=(name)=>gtag('event',name,{send_to:ID});
+  const event=(name)=>{ if(permitted() && !window[disableKey]) gtag('event',name,{send_to:ID}); };
   const exact={
     '#planner':'reparatie_open',
     '#proefrit':'proefrit_open',
@@ -39,7 +71,7 @@
     const a=e.target.closest('a[href]');
     if(!a)return;
     const href=a.getAttribute('href');
-    if(Object.hasOwn(exact,href)){event(exact[href]);return;}
+    if(Object.prototype.hasOwnProperty.call(exact,href)){event(exact[href]);return;}
     if(href.includes('plan-it-online.nl/planitonline/frontend/')){event('reparatie_extern_klik');return;}
     const low=href.toLowerCase();
     if(low.includes('proefritreserverenmartinvanderwel'))event('proefrit_vanderwel_klik');
